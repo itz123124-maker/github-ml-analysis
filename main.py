@@ -1,25 +1,18 @@
-"""
-Term 2 Data Science Project
-Author: Beginner Python Developer
-Description: GitHub Machine Learning Repositories Pipeline (Data Collection, Cleaning, SQLite Storage, SQL Analysis, and Visualizations)
-"""
-
+# imports
 import sqlite3
 import requests
 import pandas as pd
 import matplotlib.pyplot as plt
 
-# Set aesthetic style for Matplotlib charts
+# Matplotlib style
 plt.style.use('seaborn-v0_8' if 'seaborn-v0_8' in plt.style.available else 'default')
 
 
-# ==============================================================================
-# TASK 1: DATA COLLECTION & PREPARATION
-# ==============================================================================
+# Task 1 Data Collection and Preparation
 
 def fetch_and_clean_data():
     print("=" * 70)
-    print("TASK 1: DATA COLLECTION & PREPARATION")
+    print("Task 1 Data Collection and Preparation")
     print("=" * 70)
     
     # 1. Fetch top 100 ML repos using requests
@@ -107,13 +100,11 @@ def fetch_and_clean_data():
     return df
 
 
-# ==============================================================================
-# TASK 2: SQLITE STORAGE, SQL QUERIES & MATPLOTLIB
-# ==============================================================================
+# Task 2 SQLite Storage and Queries
 
 def store_in_sqlite_and_query(df: pd.DataFrame):
     print("=" * 70)
-    print("TASK 2: SQLITE STORAGE & SQL QUERIES")
+    print("Task 2 SQLite Storage and Queries")
     print("=" * 70)
     
     db_name = 'github_data.db'
@@ -209,9 +200,7 @@ def store_in_sqlite_and_query(df: pd.DataFrame):
         print(result_df.to_string(index=False))
         print()
     
-    # -------------------------------------------------------------------------
-    # Visualizations using Matplotlib
-    # -------------------------------------------------------------------------
+    # Visualizations with mayplotlib
     print("=" * 70)
     print("GENERATING MATPLOTLIB VISUALIZATIONS")
     print("=" * 70)
@@ -246,7 +235,7 @@ def store_in_sqlite_and_query(df: pd.DataFrame):
     ax.set_ylabel('Repository Name', fontsize=11, labelpad=10)
     ax.grid(axis='x', linestyle='--', alpha=0.6)
     
-    # Adjust x-limit to ensure sufficient margin for text annotations
+    # Adjust x limit to ensure sufficient margin for text annotations
     max_stars = top_10_df['stars'].max()
     ax.set_xlim(0, max_stars * 1.20)
     
@@ -256,7 +245,7 @@ def store_in_sqlite_and_query(df: pd.DataFrame):
     plt.close()
     print(f"Chart 1 saved: '{chart1_filename}'")
     
-    # Visualization 2: 'repo_creation_trends.png' (Line chart of repo creation counts per year)
+    # 2nd Visualization
     yearly_query = """
     SELECT 
         SUBSTR(created_date, 1, 4) AS creation_year,
@@ -286,7 +275,7 @@ def store_in_sqlite_and_query(df: pd.DataFrame):
     ax.set_ylabel('Number of Repositories Created', fontsize=11, labelpad=10)
     ax.grid(True, linestyle='--', alpha=0.6)
     
-    # Adjust y-limit for label visibility
+    # Adjust y limit for label visibility
     ax.set_ylim(0, yearly_df['repo_count'].max() + 3)
     
     plt.tight_layout()
@@ -299,13 +288,11 @@ def store_in_sqlite_and_query(df: pd.DataFrame):
     print("\nDatabase connection closed. Pipeline execution completed successfully!")
 
 
-# ==============================================================================
-# MAIN EXECUTION ENTRY POINT
-# ==============================================================================
+# Execution Point
 
 if __name__ == '__main__':
-    # Execute Task 1
+    # Task 1
     cleaned_df = fetch_and_clean_data()
     
-    # Execute Task 2
+    # Task 2
     store_in_sqlite_and_query(cleaned_df)
